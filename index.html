@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe4e1;
+            text-align: center;
+        }
+
+        #main-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .gif-container img {
+            width: 200px;
+            margin-bottom: 15px;
+        }
+
+        h1 { color: #d63384; font-size: 1.8rem; margin-bottom: 20px; }
+        .subtext { color: #ff4d6d; font-weight: bold; margin-bottom: 20px; font-size: 1.2rem; }
+
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn { background-color: #4CAF50; color: white; }
+        #noBtn { background-color: #f44336; color: white; }
+
+        /* Gallery Styles */
+        #gallery {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            padding: 40px 20px;
+            background-color: #fff0f3;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 8px solid white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        @media (max-width: 600px) {
+            #yesBtn { width: 100%; }            #noBtn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card">
+        <div class="gif-container">
+            <img src= "hamstii-bi-eye-hamster.gif" alt="Cute Bear">
+        </div>
+        <h1 id="question">Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="gallery">
+        <h1>Ofccc DUMMYY you Have no one ELSE..</h1>
+        <div class="subtext">US SO FARRR....AND FOREVER</div>
+        
+        <div class="photo-grid">
+            <img src= "image1.jpeg" >            <img src= "image2.jpeg" >
+            <img src= "image3.jpeg" >            <img src= "image6.jpeg" >
+            <img src= "image4.jpeg" >            <img src= "image7.jpeg" >
+            <img src= "image5.jpeg" >            <img src= "image8.jpeg" >
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('main-card');
+        const gallery = document.getElementById('gallery');
+
+        let noCount = 0;
+        const phrases = [
+            "No", "Are you sure?", "Really sure?", "Think again!", 
+            "Last chance!", "Surely not?", "You might regret this!", 
+            "Give it another thought!", "Are you absolutely sure?", 
+            "This could be a mistake!", "Have a heart!", 
+            "Don't be so cold!", "Change of heart?", 
+            "Wouldn't you reconsider?", "Is that your final answer?", 
+            "You're breaking my heart ;("
+        ];
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            noBtn.innerText = phrases[Math.min(noCount, phrases.length - 1)];
+            
+            // Growing Yes Button Logic
+            const currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (currentSize * 1.4) + 'px';
+            yesBtn.style.padding = (currentSize * 0.8) + 'px ' + (currentSize * 1.5) + 'px';
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainCard.style.display = 'none';
+            gallery.style.display = 'flex';
+            document.body.style.backgroundColor = '#fff0f3';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body></html>
